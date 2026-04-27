@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도하율 공부 비밀노트 | 초6 맞춤 인터랙션 학습법</title>
+  <style>
+    :root{
+      --bg:#f7fbff;
+      --paper:#ffffff;
+      --ink:#18243a;
+      --muted:#61708a;
+      --line:#dde7f4;
+      --blue:#2357d7;
+      --sky:#e9f3ff;
+      --mint:#dff8ed;
+      --yellow:#fff3c4;
+      --pink:#ffe5ef;
+      --purple:#efe7ff;
+      --green:#1b8f64;
+      --orange:#f08a24;
+      --red:#dd3d50;
+      --shadow:0 16px 38px rgba(32,62,112,.11);
+      --softShadow:0 8px 24px rgba(32,62,112,.08);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(77,139,255,.20), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(255,221,96,.32), transparent 30%),
+        linear-gradient(180deg,#fbfdff 0%,var(--bg) 42%,#f9fbff 100%);
+      color:var(--ink);
+      line-height:1.62;
+    }
+    button,input,textarea,select{font-family:inherit}
+    .wrap{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:28px 0 72px}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ffffff 0%,#eef6ff 48%,#fff9df 100%);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:36px;
+      box-shadow:var(--shadow);
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      right:-100px;top:-100px;width:260px;height:260px;border-radius:999px;
+      background:rgba(35,87,215,.12);
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      left:42px;bottom:-80px;width:200px;height:200px;border-radius:999px;
+      background:rgba(255,207,67,.22);
+    }
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#102a5a;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;letter-spacing:-.01em}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin:18px 0 14px;letter-spacing:-.055em}
+    .lead{font-size:clamp(17px,2vw,21px);color:#33445f;margin:0;max-width:720px;font-weight:650;letter-spacing:-.025em}
+    .hero-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .tag{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:750;color:#2d3a55;font-size:14px;box-shadow:0 5px 14px rgba(32,62,112,.06)}
+    .score-card{
+      background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--softShadow)
+    }
+    .score-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .score-title{font-weight:900;font-size:18px;letter-spacing:-.03em}
+    .score-number{font-size:34px;font-weight:950;color:var(--blue);letter-spacing:-.04em}
+    .bar{height:14px;background:#e8eef7;border-radius:999px;overflow:hidden;border:1px solid #dae5f4}
+    .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2357d7,#2ec68d);border-radius:999px;transition:.3s width}
+    .small{color:var(--muted);font-size:13px;margin-top:10px}
+    .nav{
+      position:sticky;top:10px;z-index:8;margin:18px 0 22px;
+      display:flex;gap:8px;overflow:auto;padding:10px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 28px rgba(32,62,112,.07)
+    }
+    .nav a{white-space:nowrap;text-decoration:none;color:#31425f;font-weight:850;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid transparent}
+    .nav a:hover{background:var(--sky);border-color:#d5e6ff;color:#163e9e}
+    .section{margin-top:22px;background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--softShadow)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .kicker{font-size:13px;font-weight:950;color:var(--blue);letter-spacing:.02em;margin-bottom:4px}
+    h2{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin:0;letter-spacing:-.045em}
+    .desc{margin:8px 0 0;color:#586983;font-weight:650;letter-spacing:-.02em}
+    .grid{display:grid;gap:14px}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{
+      background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 20px rgba(32,62,112,.055);
+      min-height:100%;
+    }
+    .card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.035em;line-height:1.28}
+    .card p{margin:0;color:#53647f;font-weight:600;letter-spacing:-.02em}
+    .icon{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:12px;font-weight:900}
+    .i-blue{background:var(--sky)} .i-mint{background:var(--mint)} .i-yellow{background:var(--yellow)} .i-pink{background:var(--pink)} .i-purple{background:var(--purple)}
+    .steps{counter-reset:step;display:grid;gap:12px}
+    .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 18px 66px;box-shadow:0 8px 18px rgba(32,62,112,.055)}
+    .step:before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:13px;background:#102a5a;color:white;display:grid;place-items:center;font-weight:950}
+    .step strong{display:block;font-size:18px;letter-spacing:-.03em;margin-bottom:4px}
+    .step span{color:#596b85;font-weight:650}
+    .mission-list{display:grid;gap:10px}
+    .mission{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:17px;background:#fff;cursor:pointer;transition:.15s transform,.15s background}
+    .mission:hover{transform:translateY(-1px);background:#f8fbff}
+    .mission input{width:20px;height:20px;margin-top:2px;accent-color:#2357d7}
+    .mission b{display:block;letter-spacing:-.02em}
+    .mission small{display:block;color:var(--muted);font-weight:600;margin-top:1px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{border:0;border-radius:16px;background:#102a5a;color:#fff;font-weight:900;padding:12px 16px;cursor:pointer;box-shadow:0 10px 18px rgba(16,42,90,.16);letter-spacing:-.02em}
+    .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+    .btn.secondary{background:#eef4ff;color:#183d91;border:1px solid #d8e6ff;box-shadow:none}
+    .btn.green{background:#16845d}.btn.orange{background:#ed841d}.btn.red{background:#d83c4d}
+    .input,textarea,select{width:100%;border:1px solid #d6e1f0;border-radius:16px;padding:13px 14px;background:#fff;font-size:15px;color:var(--ink);outline:none;font-weight:600}
+    textarea{min-height:122px;resize:vertical;line-height:1.62}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;font-size:13px;font-weight:950;color:#41506b;margin-bottom:6px;letter-spacing:-.015em}
+    .result-box{background:#f8fbff;border:1px dashed #b9cbe7;border-radius:20px;padding:16px;color:#31425f;font-weight:650;min-height:96px;white-space:pre-wrap}
+    .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 10px;background:#f3f7ff;border:1px solid #dce8ff;color:#244891;font-weight:900;font-size:13px;margin:4px 4px 0 0}
+    .big-quote{padding:22px;border-radius:24px;background:linear-gradient(135deg,#102a5a,#2357d7);color:#fff;box-shadow:var(--softShadow);position:relative;overflow:hidden}
+    .big-quote:after{content:"“";position:absolute;right:18px;bottom:-46px;font-size:170px;opacity:.14;font-family:Georgia,serif}
+    .big-quote b{display:block;font-size:26px;line-height:1.24;letter-spacing:-.04em;margin-bottom:8px}
+    .big-quote span{color:#dfe9ff;font-weight:650}
+    .quiz-card{display:none}.quiz-card.active{display:block}
+    .choice{width:100%;text-align:left;margin:8px 0;padding:13px 14px;border-radius:16px;border:1px solid #dbe6f3;background:#fff;color:#24324a;font-weight:850;cursor:pointer}
+    .choice.correct{background:#e3f8ed;border-color:#8bddbd;color:#0f6849}.choice.wrong{background:#ffeaf0;border-color:#ffb7c5;color:#a51f35}
+    .feedback{font-weight:900;margin-top:10px;min-height:28px}
+    .flash-wrap{perspective:1000px;min-height:220px}
+    .flash-card{position:relative;min-height:220px;transform-style:preserve-3d;transition:.55s transform;cursor:pointer}
+    .flash-card.flipped{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;background:#fff;box-shadow:0 12px 28px rgba(32,62,112,.09)}
+    .back{transform:rotateY(180deg);background:#f6fbff}
+    .face .emoji{font-size:40px;margin-bottom:10px}.face h3{font-size:28px;margin:0 0 6px;letter-spacing:-.04em}.face p{margin:0;color:#52647e;font-weight:700}
+    .timer{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 20px rgba(32,62,112,.055)}
+    .time{font-size:58px;font-weight:950;letter-spacing:-.05em;color:#102a5a;margin:8px 0}
+    .focus-ring{width:138px;height:138px;border-radius:999px;border:12px solid #e8eef7;display:grid;place-items:center;background:linear-gradient(#fff,#fff) padding-box;position:relative}
+    .focus-ring:before{content:"🔥";font-size:46px}
+    .planner-output{display:grid;gap:10px;margin-top:12px}
+    .plan-line{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:flex-start;font-weight:750;color:#34445e}
+    .plan-line i{font-style:normal;width:34px;height:34px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;flex:0 0 auto;font-weight:950}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;color:#44536d;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.tab.active{background:#102a5a;color:#fff;border-color:#102a5a}.tab-panel{display:none}.tab-panel.active{display:block}
+    .comic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bubble{background:#fff;border:2px solid #14213d;border-radius:22px;padding:16px;position:relative;min-height:154px;box-shadow:7px 7px 0 rgba(20,33,61,.08)}.bubble:after{content:"";position:absolute;left:28px;bottom:-12px;border:12px solid transparent;border-top-color:#14213d;border-bottom:0}.bubble h3{margin:0 0 8px}.bubble p{margin:0;color:#42536d;font-weight:700}
+    .summary-list{display:grid;gap:9px}.summary-list li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-weight:750;color:#34445e}.summary-list b{color:#102a5a}
+    .footer{margin-top:18px;text-align:center;color:#697891;font-weight:650;font-size:13px}
+    .confetti{position:fixed;pointer-events:none;z-index:30;left:0;top:0;width:100%;height:100%;overflow:hidden}.confetti span{position:absolute;font-size:20px;animation:fall 1.3s ease-out forwards}@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(95vh) rotate(340deg);opacity:0}}
+    @media (max-width:860px){
+      .hero{padding:26px 20px}.hero-inner{grid-template-columns:1fr}.grid.cols-2,.grid.cols-3,.grid.cols-4,.form-grid,.comic{grid-template-columns:1fr}.section{padding:20px}.section-head{display:block}.nav{border-radius:20px}.time{font-size:48px}.wrap{width:min(100% - 22px,1120px);padding-top:16px}h1{margin-top:14px}.score-card{padding:18px}
+    }
+    @media print{.nav,.toolbar,.btn,.timer,.quiz-card .choice{display:none!important}.section,.hero{box-shadow:none;break-inside:avoid}body{background:white}.wrap{width:100%;padding:0}.section{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div>
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">🎒 초6 맞춤 · 공부가 쉬워지는 인터랙션 노트</span>
+          <h1>도하율 공부 비밀노트</h1>
+          <p class="lead">손글씨 메모의 핵심을 <b>스스로 생각하기 → 질문하기 → 설명하기 → 복습하기</b> 흐름으로 바꾼 공부 코치 페이지입니다.</p>
+          <div class="hero-note">
+            <span class="tag">🧠 메타인지</span>
+            <span class="tag">🛠 오답노트</span>
+            <span class="tag">🗣 파인만 설명법</span>
+            <span class="tag">⏱ 5분 집중</span>
+            <span class="tag">📅 당일 복습</span>
+          </div>
+        </div>
+        <aside class="score-card">
+          <div class="score-top">
+            <div class="score-title">오늘의 공부 레벨</div>
+            <div class="score-number"><span id="score">0</span>점</div>
+          </div>
+          <div class="bar"><i id="progressBar"></i></div>
+          <div class="small">아래 미션을 체크하면 점수가 올라갑니다. 80점 이상이면 오늘의 공부 보스 클리어!</div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="페이지 이동">
+      <a href="#map">핵심 지도</a>
+      <a href="#mission">오늘 미션</a>
+      <a href="#metacog">메타인지</a>
+      <a href="#feynman">설명법</a>
+      <a href="#wrong">오답노트</a>
+      <a href="#memory">암기법</a>
+      <a href="#timer">집중타이머</a>
+      <a href="#quiz">퀴즈</a>
+      <a href="#planner">복습계획</a>
+    </nav>
+
+    <section class="section" id="map">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 · 손글씨 메모 핵심 지도</div>
+          <h2>공부는 “많이”보다 “제대로”가 먼저</h2>
+          <p class="desc">메모 속 내용을 초등학생이 바로 따라 할 수 있는 6가지 규칙으로 정리했습니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="icon i-blue">🤔</div>
+          <h3>1. 먼저 스스로 고민하기</h3>
+          <p>모르겠다고 바로 포기하지 말고, 내가 지금 알고 있는 것을 먼저 떠올립니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-mint">🙋</div>
+          <h3>2. 그래도 모르면 질문하기</h3>
+          <p>혼자 3번 생각한 뒤, 선생님·부모님·친구에게 정확히 질문합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-yellow">📅</div>
+          <h3>3. 배운 날 바로 복습하기</h3>
+          <p>당일 복습은 기억을 오래가게 만드는 가장 쉬운 방법입니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-pink">🌳</div>
+          <h3>4. 큰 줄기 → 작은 줄기</h3>
+          <p>먼저 단원의 큰 그림을 잡고, 세부 내용을 가지처럼 연결합니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-purple">🗣</div>
+          <h3>5. 설명할 수 있어야 진짜 이해</h3>
+          <p>친구에게 말하듯 설명해 보면 내가 아는지, 모르는지 바로 보입니다.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-mint">💪</div>
+          <h3>6. 노력하는 사람이 이긴다</h3>
+          <p>재능보다 중요한 것은 매일 조금씩 쌓는 노력과 습관입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="mission">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 · 오늘의 공부 퀘스트</div>
+          <h2>체크하면서 공부 습관 만들기</h2>
+          <p class="desc">전부 완벽하게 하려 하지 말고, 오늘은 3개만 해도 성공입니다.</p>
+        </div>
+        <div class="toolbar"><button class="btn secondary" id="resetMissions">체크 초기화</button></div>
+      </div>
+      <div class="mission-list" id="missionList">
+        <label class="mission"><input type="checkbox" data-points="10"><span><b>내가 지금 뭘 공부하는지 한 문장으로 말하기</b><small>예: “나는 분수의 나눗셈 원리를 공부하고 있어.”</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>모르는 문제를 바로 포기하지 않고 3번 생각하기</b><small>아는 것 표시 → 배운 내용 떠올리기 → 다른 방법 찾기</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>틀린 문제 1개를 오답노트로 정리하기</b><small>왜 틀렸는지, 다음에는 어떻게 고칠지 적기</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>오늘 배운 내용 3가지를 소리 내어 설명하기</b><small>말로 설명이 막히면 그 부분이 다시 볼 곳입니다.</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>그날 배운 내용 10분 복습하기</b><small>짧아도 당일 복습은 기억을 오래 붙잡아 줍니다.</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>핸드폰은 공부 시간에 멀리 두기</b><small>놀 때는 신나게 놀고, 공부할 때는 깔끔하게 공부하기</small></span></label>
+        <label class="mission"><input type="checkbox" data-points="15"><span><b>내일 할 공부 1가지만 정해두기</b><small>오늘 시험보다 다음 시험을 더 중요하게 준비합니다.</small></span></label>
+      </div>
+    </section>
+
+    <section class="section" id="metacog">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 · 메타인지</div>
+          <h2>공부 전에 딱 3가지만 물어보기</h2>
+          <p class="desc">메타인지는 “내가 뭘 알고, 뭘 모르는지 아는 힘”입니다.</p>
+        </div>
+      </div>
+      <div class="comic">
+        <div class="bubble"><h3>1️⃣ 지금 뭐 하는 중?</h3><p>“나는 지금 어떤 과목의 어떤 단원을 공부하고 있지?”</p></div>
+        <div class="bubble"><h3>2️⃣ 뭐가 부족하지?</h3><p>“문제를 못 푼 이유가 개념, 계산, 조건 읽기 중 어디지?”</p></div>
+        <div class="bubble"><h3>3️⃣ 그래서 뭘 해야 하지?</h3><p>“개념 다시 보기, 대표문제 풀기, 질문하기 중 무엇이 필요하지?”</p></div>
+      </div>
+      <div class="grid cols-2" style="margin-top:14px">
+        <div class="card">
+          <h3>나의 메타인지 문장 만들기</h3>
+          <div class="form-grid" style="margin-top:10px">
+            <div><label for="subjectInput">과목</label><input class="input" id="subjectInput" placeholder="예: 수학"></div>
+            <div><label for="weakInput">부족한 부분</label><input class="input" id="weakInput" placeholder="예: 비례식 계산"></div>
+          </div>
+          <div style="margin-top:10px"><label for="nextInput">지금 해야 할 일</label><input class="input" id="nextInput" placeholder="예: 대표문제 3개 다시 풀기"></div>
+          <div class="toolbar" style="margin-top:12px"><button class="btn" id="makeMeta">문장 만들기</button></div>
+        </div>
+        <div class="result-box" id="metaResult">여기에 나만의 공부 방향 문장이 나타납니다.</div>
+      </div>
+    </section>
+
+    <section class="section" id="feynman">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 · 파인만 설명법</div>
+          <h2>설명할 수 없으면, 아직 이해한 게 아니다</h2>
+          <p class="desc">노벨상 물리학자 리처드 파인만처럼, 어려운 내용을 쉬운 말로 바꿔 말해봅니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="big-quote"><b>친구에게 설명하듯 말해보기</b><span>말이 막히는 부분이 바로 다시 공부해야 할 부분입니다.</span></div>
+        <div class="card">
+          <h3>좋은 설명의 3가지 재료</h3>
+          <p><span class="pill">① 쉬운 말</span><span class="pill">② 예시</span><span class="pill">③ 왜 그런지</span></p>
+          <p style="margin-top:10px">예: “분모가 같아야 더할 수 있어. 왜냐하면 같은 크기의 조각끼리 세어야 하기 때문이야.”</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <label for="explainText">오늘 배운 내용을 초등학교 3학년 동생에게 설명한다고 생각하고 적어보세요.</label>
+        <textarea id="explainText" placeholder="예: 오늘 배운 것은... 예를 들어... 왜냐하면..."></textarea>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn green" id="checkExplain">설명 검사하기</button>
+          <button class="btn secondary" id="clearExplain">지우기</button>
+        </div>
+        <div class="result-box" id="explainResult" style="margin-top:12px">설명을 입력하고 검사 버튼을 눌러보세요.</div>
+      </div>
+    </section>
+
+    <section class="section" id="wrong">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 · 오답노트</div>
+          <h2>틀린 문제는 “보물지도”다</h2>
+          <p class="desc">틀린 이유를 찾으면 다음 문제를 맞힐 확률이 올라갑니다.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><strong>왜 틀렸는지 찾기</strong><span>계산 실수, 문제 조건 놓침, 개념 착각, 풀이 순서 실수 중 무엇인지 표시합니다.</span></div>
+        <div class="step"><strong>정확한 개념으로 고치기</strong><span>틀린 부분만 빨간펜으로 고치는 것이 아니라, 맞는 원리를 짧게 씁니다.</span></div>
+        <div class="step"><strong>대표문제 1개 더 풀기</strong><span>비슷한 문제를 한 번 더 풀어야 진짜 내 것이 됩니다.</span></div>
+      </div>
+      <div class="grid cols-2" style="margin-top:14px">
+        <div class="card">
+          <h3>오답노트 미니 메이커</h3>
+          <div class="form-grid" style="margin-top:10px">
+            <div><label for="wrongQ">문제 이름</label><input class="input" id="wrongQ" placeholder="예: 수학 43쪽 5번"></div>
+            <div><label for="wrongReason">틀린 이유</label><select class="input" id="wrongReason"><option>계산 실수</option><option>조건을 잘못 읽음</option><option>개념을 헷갈림</option><option>풀이 순서가 틀림</option><option>시간이 부족함</option></select></div>
+          </div>
+          <div style="margin-top:10px"><label for="rightConcept">정확한 개념</label><input class="input" id="rightConcept" placeholder="예: 비례식은 안쪽끼리, 바깥쪽끼리 곱한다"></div>
+          <div style="margin-top:10px"><label for="nextAction">다음에 이렇게 하기</label><input class="input" id="nextAction" placeholder="예: 조건에 밑줄 긋고 식을 세운 뒤 계산하기"></div>
+          <div class="toolbar" style="margin-top:12px"><button class="btn" id="makeWrong">오답카드 만들기</button><button class="btn secondary" id="copyWrong">복사하기</button></div>
+        </div>
+        <div class="result-box" id="wrongResult">오답카드가 여기에 만들어집니다.</div>
+      </div>
+    </section>
+
+    <section class="section" id="memory">
+      <div class="section-head">
+        <div>
+          <div class="kicker">06 · 암기와 복습</div>
+          <h2>“다 외웠다”는 착각을 조심하기</h2>
+          <p class="desc">암기 과목은 꼼꼼하게, 한꺼번에 몰아서가 아니라 나눠서 반복합니다.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab1">암기법</button>
+        <button class="tab" data-tab="tab2">복습법</button>
+        <button class="tab" data-tab="tab3">시험 마인드</button>
+      </div>
+      <div class="tab-panel active" id="tab1">
+        <div class="grid cols-3">
+          <div class="card"><div class="icon i-yellow">👀</div><h3>가리고 말하기</h3><p>책을 보며 외웠다면, 가리고 말할 수 있는지 확인합니다.</p></div>
+          <div class="card"><div class="icon i-mint">🔁</div><h3>작게 나눠 반복</h3><p>한 번에 전부 외우기보다 5개씩 나눠 여러 번 봅니다.</p></div>
+          <div class="card"><div class="icon i-blue">✍️</div><h3>핵심만 뽑기</h3><p>긴 문장을 그대로 외우지 말고 키워드 3개로 줄입니다.</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab2">
+        <div class="grid cols-3">
+          <div class="card"><div class="icon i-pink">🌙</div><h3>그날 복습</h3><p>오늘 배운 것은 오늘 10~30분 안에 다시 봅니다.</p></div>
+          <div class="card"><div class="icon i-purple">☀️</div><h3>다음날 확인</h3><p>어제 내용을 책 없이 말해보면 기억이 살아납니다.</p></div>
+          <div class="card"><div class="icon i-mint">📌</div><h3>주말 정리</h3><p>한 주 동안 틀린 문제와 헷갈린 개념만 다시 모읍니다.</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab3">
+        <div class="grid cols-3">
+          <div class="card"><div class="icon i-blue">🎯</div><h3>다음 시험이 중요</h3><p>오늘 본 시험에 너무 오래 묶이지 말고 다음 시험 준비로 넘어갑니다.</p></div>
+          <div class="card"><div class="icon i-yellow">⏱</div><h3>5분만 시작</h3><p>5분 집중이 10분이 되고, 그것이 습관이 됩니다.</p></div>
+          <div class="card"><div class="icon i-pink">📵</div><h3>놀 때는 놀기</h3><p>핸드폰을 애매하게 보지 말고, 쉬는 시간과 공부 시간을 분리합니다.</p></div>
+        </div>
+      </div>
+      <div class="grid cols-2" style="margin-top:14px">
+        <div class="flash-wrap"><div class="flash-card" id="flashCard"><div class="face front"><div class="emoji" id="flashEmoji">🧠</div><h3 id="flashTitle">메타인지</h3><p>카드를 눌러 뜻을 확인해보세요.</p></div><div class="face back"><h3 id="flashBackTitle">내가 아는지 모르는지 아는 힘</h3><p id="flashBackText">공부 전 “뭐가 부족하지?”라고 묻는 것이 시작입니다.</p></div></div></div>
+        <div class="card">
+          <h3>암기 카드 넘기기</h3>
+          <p>카드를 눌러 뒤집고, 다음 버튼으로 핵심 단어를 바꿔보세요.</p>
+          <div class="toolbar" style="margin-top:16px"><button class="btn secondary" id="prevFlash">이전</button><button class="btn" id="nextFlash">다음</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timer">
+      <div class="section-head">
+        <div>
+          <div class="kicker">07 · 5분 집중 타이머</div>
+          <h2>일단 5분만 시작하기</h2>
+          <p class="desc">공부가 하기 싫을 때는 “딱 5분만”이 가장 강력한 시작 버튼입니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="timer">
+          <div class="focus-ring"></div>
+          <div class="time" id="timeDisplay">05:00</div>
+          <div class="toolbar"><button class="btn green" id="startTimer">시작</button><button class="btn orange" id="pauseTimer">멈춤</button><button class="btn secondary" id="resetTimer">초기화</button></div>
+        </div>
+        <div class="card">
+          <h3>5분 동안 할 일</h3>
+          <ul class="summary-list" style="padding-left:0;list-style:none;margin:12px 0 0">
+            <li><b>1분</b> 문제 조건에 밑줄 긋기</li>
+            <li><b>2분</b> 내가 아는 공식·개념 떠올리기</li>
+            <li><b>1분</b> 풀이 방법 1개 정하기</li>
+            <li><b>1분</b> 막히는 부분을 질문 문장으로 만들기</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-head">
+        <div>
+          <div class="kicker">08 · 복습 퀴즈</div>
+          <h2>하율이 공부법 퀴즈</h2>
+          <p class="desc">정답을 맞히면 공부 레벨 점수가 올라갑니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div id="quizArea"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="toolbar" style="margin-top:12px"><button class="btn secondary" id="prevQ">이전 문제</button><button class="btn" id="nextQ">다음 문제</button><button class="btn green" id="restartQuiz">처음부터</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-head">
+        <div>
+          <div class="kicker">09 · 복습 계획 만들기</div>
+          <h2>오늘 배운 것을 오래 기억하는 계획</h2>
+          <p class="desc">과목과 내용을 입력하면 당일·다음날·주말 복습 계획을 만들어줍니다.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <div><label for="planSubject">과목</label><input class="input" id="planSubject" placeholder="예: 과학"></div>
+          <div style="margin-top:10px"><label for="planTopic">오늘 배운 내용</label><input class="input" id="planTopic" placeholder="예: 전기의 흐름"></div>
+          <div style="margin-top:10px"><label for="planWeak">헷갈린 부분</label><input class="input" id="planWeak" placeholder="예: 전류와 전압의 차이"></div>
+          <div class="toolbar" style="margin-top:12px"><button class="btn" id="makePlan">계획 만들기</button></div>
+        </div>
+        <div class="planner-output" id="planOutput">
+          <div class="plan-line"><i>📌</i><span>입력 후 계획 만들기 버튼을 눌러보세요.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="section-head">
+        <div>
+          <div class="kicker">마지막 정리</div>
+          <h2>한 장으로 기억하는 공부 원칙</h2>
+        </div>
+      </div>
+      <ul class="summary-list" style="padding-left:0;list-style:none;margin:0">
+        <li><b>막히면:</b> 바로 포기하지 말고 3번 생각한 뒤 질문한다.</li>
+        <li><b>배우면:</b> 그날 바로 10~30분 복습한다.</li>
+        <li><b>틀리면:</b> 왜 틀렸는지 찾고 비슷한 문제를 한 번 더 푼다.</li>
+        <li><b>외우면:</b> 책을 가리고 말할 수 있는지 확인한다.</li>
+        <li><b>공부 전:</b> “나는 지금 무엇을 공부하고, 뭐가 부족하고, 무엇을 해야 하지?”를 묻는다.</li>
+        <li><b>마음가짐:</b> 재능보다 매일 쌓는 노력이 이긴다. 오늘보다 다음 시험을 더 잘 준비한다.</li>
+      </ul>
+    </section>
+    <p class="footer">이 페이지는 첨부 손글씨 메모의 학습 원칙을 초등학교 6학년 눈높이에 맞춰 재구성한 인터랙션 HTML입니다.</p>
+  </main>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const escapeHtml = (str) => String(str || '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+    function celebrate(){
+      const box = $('#confetti');
+      const icons = ['⭐','🎉','✨','📚','🧠','💪'];
+      for(let i=0;i<28;i++){
+        const s=document.createElement('span');
+        s.textContent=icons[Math.floor(Math.random()*icons.length)];
+        s.style.left=Math.random()*100+'%';
+        s.style.animationDelay=(Math.random()*0.25)+'s';
+        box.appendChild(s);
+        setTimeout(()=>s.remove(),1500);
+      }
+    }
+
+    function updateScore(){
+      let score = 0;
+      $$('#missionList input[type="checkbox"]').forEach((cb, idx)=>{
+        if(cb.checked) score += Number(cb.dataset.points || 0);
+        localStorage.setItem('mission_'+idx, cb.checked ? '1':'0');
+      });
+      const quizBonus = Number(localStorage.getItem('quizBonus') || 0);
+      score += quizBonus;
+      score = Math.min(score, 100);
+      $('#score').textContent = score;
+      $('#progressBar').style.width = score + '%';
+      if(score >= 80 && localStorage.getItem('celebrated') !== '1'){
+        localStorage.setItem('celebrated','1');
+        celebrate();
+      }
+      if(score < 80) localStorage.removeItem('celebrated');
+    }
+
+    $$('#missionList input[type="checkbox"]').forEach((cb, idx)=>{
+      cb.checked = localStorage.getItem('mission_'+idx) === '1';
+      cb.addEventListener('change', updateScore);
+    });
+    $('#resetMissions').addEventListener('click',()=>{
+      $$('#missionList input').forEach((cb,idx)=>{cb.checked=false;localStorage.removeItem('mission_'+idx)});
+      localStorage.removeItem('quizBonus');
+      localStorage.removeItem('celebrated');
+      answered.clear();
+      quizIndex=0;
+      renderQuiz();
+      updateScore();
+    });
+
+    $('#makeMeta').addEventListener('click',()=>{
+      const subject = $('#subjectInput').value.trim() || '공부';
+      const weak = $('#weakInput').value.trim() || '헷갈리는 부분';
+      const next = $('#nextInput').value.trim() || '대표문제 1개 다시 풀기';
+      $('#metaResult').innerHTML = `나는 지금 <b>${escapeHtml(subject)}</b>을/를 공부하고 있어요. 지금 부족한 부분은 <b>${escapeHtml(weak)}</b>이고, 그래서 지금 해야 할 일은 <b>${escapeHtml(next)}</b>입니다. 이것이 바로 메타인지 공부!`;
+    });
+
+    $('#checkExplain').addEventListener('click',()=>{
+      const txt = $('#explainText').value.trim();
+      const hasWhy = /(왜냐하면|이유|그래서|때문)/.test(txt);
+      const hasEx = /(예를 들|예:|예시|예를들)/.test(txt);
+      const len = txt.length;
+      let msg = '';
+      if(len < 30){ msg = '아직 설명이 너무 짧아요. “무엇을 배웠는지 + 왜 그런지 + 예시”를 넣어 3문장으로 늘려보세요.'; }
+      else if(hasWhy && hasEx){ msg = '훌륭해요! 쉬운 말, 이유, 예시가 들어갔습니다. 이제 책을 보지 않고 한 번 더 말해보면 진짜 내 것이 됩니다. +10점!'; addQuizBonus(10); celebrate(); }
+      else if(hasWhy){ msg = '좋아요! 이유가 들어갔습니다. 여기에 “예를 들어”를 하나 넣으면 친구가 더 쉽게 이해합니다.'; }
+      else if(hasEx){ msg = '좋아요! 예시가 들어갔습니다. 여기에 “왜냐하면”을 넣어 원리까지 설명해보세요.'; }
+      else { msg = '잘 시작했어요. 다음에는 “왜냐하면…” 또는 “예를 들어…”를 넣어 설명을 더 강하게 만들어보세요.'; }
+      $('#explainResult').textContent = msg;
+      updateScore();
+    });
+    $('#clearExplain').addEventListener('click',()=>{$('#explainText').value='';$('#explainResult').textContent='설명을 입력하고 검사 버튼을 눌러보세요.'});
+
+    function buildWrongText(){
+      const q = $('#wrongQ').value.trim() || '문제 이름 미입력';
+      const reason = $('#wrongReason').value;
+      const concept = $('#rightConcept').value.trim() || '정확한 개념을 다시 적기';
+      const action = $('#nextAction').value.trim() || '비슷한 문제를 한 번 더 풀기';
+      return `🛠 오답카드\n문제: ${q}\n틀린 이유: ${reason}\n정확한 개념: ${concept}\n다음에 이렇게 하기: ${action}\n마지막 미션: 비슷한 대표문제 1개 더 풀기`;
+    }
+    $('#makeWrong').addEventListener('click',()=>{ $('#wrongResult').textContent = buildWrongText(); addQuizBonus(5); updateScore(); });
+    $('#copyWrong').addEventListener('click',async()=>{
+      const text = buildWrongText();
+      $('#wrongResult').textContent = text;
+      try{ await navigator.clipboard.writeText(text); $('#wrongResult').textContent = text + '\n\n✅ 복사 완료!'; }
+      catch(e){ $('#wrongResult').textContent = text + '\n\n복사는 브라우저 설정에 따라 직접 드래그해서 복사해야 할 수 있어요.'; }
+    });
+
+    $$('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+      $$('.tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+      $$('.tab-panel').forEach(p=>p.classList.remove('active')); $('#'+btn.dataset.tab).classList.add('active');
+    }));
+
+    const flashes = [
+      {emoji:'🧠', title:'메타인지', back:'내가 아는지 모르는지 아는 힘', text:'공부 전 “뭐가 부족하지?”라고 묻는 것이 시작입니다.'},
+      {emoji:'🗣', title:'파인만 설명법', back:'쉽게 설명할 수 있어야 진짜 이해', text:'친구에게 말하듯 설명하고, 막히는 부분을 다시 공부합니다.'},
+      {emoji:'🛠', title:'오답노트', back:'틀린 문제는 보물지도', text:'왜 틀렸는지 찾고, 다음 문제에 적용할 방법을 적습니다.'},
+      {emoji:'📅', title:'당일 복습', back:'기억을 오래 붙잡는 방법', text:'오늘 배운 내용은 오늘 짧게라도 다시 보면 훨씬 오래 기억됩니다.'},
+      {emoji:'📵', title:'집중 규칙', back:'놀 때는 놀고, 공부할 때는 공부', text:'애매하게 핸드폰을 보면 공부도 놀이도 흐려집니다.'}
+    ];
+    let flashIndex = 0;
+    function renderFlash(){
+      const f = flashes[flashIndex];
+      $('#flashCard').classList.remove('flipped');
+      $('#flashEmoji').textContent = f.emoji; $('#flashTitle').textContent = f.title; $('#flashBackTitle').textContent = f.back; $('#flashBackText').textContent = f.text;
+    }
+    $('#flashCard').addEventListener('click',()=>$('#flashCard').classList.toggle('flipped'));
+    $('#nextFlash').addEventListener('click',()=>{ flashIndex=(flashIndex+1)%flashes.length; renderFlash(); });
+    $('#prevFlash').addEventListener('click',()=>{ flashIndex=(flashIndex-1+flashes.length)%flashes.length; renderFlash(); });
+
+    let totalSeconds = 300, remain = 300, timerId = null;
+    function showTime(){
+      const m = String(Math.floor(remain/60)).padStart(2,'0'); const s = String(remain%60).padStart(2,'0');
+      $('#timeDisplay').textContent = `${m}:${s}`;
+    }
+    $('#startTimer').addEventListener('click',()=>{
+      if(timerId) return;
+      timerId = setInterval(()=>{
+        remain--; showTime();
+        if(remain <= 0){ clearInterval(timerId); timerId=null; remain=totalSeconds; showTime(); addQuizBonus(10); updateScore(); celebrate(); alert('5분 집중 성공! 잠깐 쉬고, 대표문제 1개만 더 해보세요.'); }
+      },1000);
+    });
+    $('#pauseTimer').addEventListener('click',()=>{clearInterval(timerId);timerId=null;});
+    $('#resetTimer').addEventListener('click',()=>{clearInterval(timerId);timerId=null;remain=totalSeconds;showTime();});
+
+    const quiz = [
+      {q:'모르는 문제가 나오면 가장 먼저 할 일은?', c:['바로 포기한다','정답지를 먼저 본다','내가 아는 것을 떠올리며 3번 생각한다'], a:2, e:'맞아요. 바로 포기하지 않고 먼저 스스로 고민하는 힘이 중요합니다.'},
+      {q:'메타인지란 무엇일까요?', c:['책을 많이 사는 것','내가 아는 것과 모르는 것을 아는 힘','시험을 운에 맡기는 것'], a:1, e:'정답! 내 상태를 아는 사람이 필요한 공부를 고를 수 있습니다.'},
+      {q:'배운 내용을 오래 기억하려면?', c:['그날 바로 짧게 복습한다','일주일 동안 안 본다','시험 전날만 몰아서 본다'], a:0, e:'정답! 당일 복습은 기억을 오래가게 합니다.'},
+      {q:'오답노트에 꼭 들어가야 하는 것은?', c:['틀린 이유와 다음 해결 방법','친구 이름','문제집 가격'], a:0, e:'맞아요. “왜 틀렸는지”와 “다음엔 어떻게 할지”가 핵심입니다.'},
+      {q:'암기 과목을 공부할 때 좋은 방법은?', c:['한꺼번에 대충 본다','다 외웠다고 생각하고 끝낸다','가리고 말해보며 나눠 반복한다'], a:2, e:'정답! 다 외웠다는 착각을 막으려면 꺼내 말해봐야 합니다.'}
+    ];
+    let quizIndex = 0;
+    const answered = new Set(JSON.parse(localStorage.getItem('answeredQuiz') || '[]'));
+    function addQuizBonus(n){
+      const current = Number(localStorage.getItem('quizBonus') || 0);
+      localStorage.setItem('quizBonus', Math.min(50,current+n));
+      updateScore();
+    }
+    function renderQuiz(){
+      const item = quiz[quizIndex];
+      $('#quizFeedback').textContent = '';
+      $('#quizArea').innerHTML = `<h3 style="margin-top:0">문제 ${quizIndex+1}. ${escapeHtml(item.q)}</h3>` + item.c.map((x,i)=>`<button class="choice" data-i="${i}">${escapeHtml(x)}</button>`).join('');
+      $$('#quizArea .choice').forEach(btn=>btn.addEventListener('click',()=>{
+        const pick = Number(btn.dataset.i);
+        $$('#quizArea .choice').forEach(b=>b.disabled=true);
+        if(pick === item.a){
+          btn.classList.add('correct'); $('#quizFeedback').textContent = '✅ ' + item.e;
+          if(!answered.has(quizIndex)){ answered.add(quizIndex); localStorage.setItem('answeredQuiz', JSON.stringify([...answered])); addQuizBonus(5); }
+        } else {
+          btn.classList.add('wrong'); $$('#quizArea .choice')[item.a].classList.add('correct'); $('#quizFeedback').textContent = '괜찮아요. 틀린 문제는 보물지도입니다! ' + item.e;
+        }
+      }));
+    }
+    $('#nextQ').addEventListener('click',()=>{quizIndex=(quizIndex+1)%quiz.length;renderQuiz();});
+    $('#prevQ').addEventListener('click',()=>{quizIndex=(quizIndex-1+quiz.length)%quiz.length;renderQuiz();});
+    $('#restartQuiz').addEventListener('click',()=>{quizIndex=0;renderQuiz();});
+
+    $('#makePlan').addEventListener('click',()=>{
+      const s = $('#planSubject').value.trim() || '오늘 과목';
+      const t = $('#planTopic').value.trim() || '오늘 배운 내용';
+      const w = $('#planWeak').value.trim() || '헷갈린 부분';
+      $('#planOutput').innerHTML = `
+        <div class="plan-line"><i>오늘</i><span><b>${escapeHtml(s)}</b>의 <b>${escapeHtml(t)}</b>를 10분 복습하고, <b>${escapeHtml(w)}</b>를 책 없이 말해봅니다.</span></div>
+        <div class="plan-line"><i>내일</i><span>어제 배운 내용을 보지 않고 3문장으로 설명한 뒤, 대표문제 2개를 풉니다.</span></div>
+        <div class="plan-line"><i>주말</i><span>이번 주 오답 3개를 모아 “왜 틀렸는지 → 다음에 어떻게 할지”만 다시 봅니다.</span></div>
+        <div class="plan-line"><i>시험</i><span>오늘 시험 결과에 오래 묶이지 말고, 다음 시험에서 고칠 행동 1개를 정합니다.</span></div>`;
+    });
+
+    renderQuiz(); renderFlash(); showTime(); updateScore();
+  </script>
+</body>
+</html>
